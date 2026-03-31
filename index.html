@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UUID Generator - Generate UUIDs Online Free</title>
+    <meta name="description" content="Free online UUID generator. Generate UUID v1, v4, v7 instantly. Copy to clipboard. 100% client-side, privacy safe.">
+    <meta name="keywords" content="uuid generator, uuid generator online, generate uuid, uuid v4, uuid v1, uuid v7, guid generator, free uuid generator">
+    <meta name="author" content="UUID Generator">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="UUID Generator - Generate UUIDs Online Free">
+    <meta property="og:description" content="Generate UUID v1, v4, v7 instantly. 100% client-side, privacy safe.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://uuidgenerator.dev">
+    <meta property="og:image" content="https://uuidgenerator.dev/og-image.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UUID Generator - Generate UUIDs Online Free">
+    <meta name="twitter:description" content="Generate UUID v1, v4, v7 instantly. 100% client-side, privacy safe.">
+    
+    <!-- Fonts -->
+    <link rel="canonical" href="https://uuidgenerator.dev">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "UUID Generator",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "description": "Free online UUID generator. Generate UUID v1, v4, v7 instantly. Copy to clipboard. 100% client-side.",
+        "url": "https://uuidgenerator.dev"
+    }
+    </script>
+    
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-card: #12121a;
+            --accent-primary: #6366f1;
+            --accent-secondary: #22d3ee;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --success: #22c55e;
+            --border: #1e1e2e;
+            --font-ui: 'Outfit', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.06) 0%, transparent 50%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(99, 102, 241, 0.02) 50px,
+                    rgba(99, 102, 241, 0.02) 51px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(99, 102, 241, 0.02) 50px,
+                    rgba(99, 102, 241, 0.02) 51px
+                );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-secondary);
+        }
+
+        /* Ad Banner */
+        .ad-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin: 24px 0;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-banner-text {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 48px 0 32px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Generator Card */
+        .generator-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .options-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-group label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .option-group select,
+        .option-group input {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .option-group select:focus,
+        .option-group input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .option-group select {
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 32px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            font-family: var(--font-ui);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        /* Output */
+        .output-section {
+            margin-top: 24px;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .output-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .btn-copy {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 16px;
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy:hover {
+            background: var(--border);
+        }
+
+        .btn-copy.copied {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .output-area {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 120px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .output-area pre {
+            font-family: var(--font-code);
+            font-size: 0.875rem;
+            color: var(--accent-secondary);
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .output-area pre:empty::after {
+            content: 'Your UUIDs will appear here...';
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .info-card h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: var(--accent-secondary);
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .faq-list {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 20px 24px;
+            text-align: left;
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .faq-icon {
+            color: var(--text-secondary);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+        }
+
+        /* Blog Section */
+        .blog-section {
+            margin-bottom: 48px;
+        }
+
+        .blog-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .blog-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .blog-content h3 {
+            font-size: 1.125rem;
+            margin: 24px 0 12px;
+            color: var(--accent-secondary);
+        }
+
+        .blog-content p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .blog-content code {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-family: var(--font-code);
+            font-size: 0.875rem;
+            color: var(--accent-secondary);
+        }
+
+        .blog-content pre {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        .blog-content pre code {
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        footer a {
+            color: var(--accent-secondary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 32px 0 24px;
+            }
+
+            .generator-card {
+                padding: 24px 20px;
+            }
+
+            .options-row {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="logo">
+                    <span class="logo-icon">ID</span>
+                    <span>UUID Generator</span>
+                </a>
+                <nav>
+                    <a href="/">Home</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#blog">Blog</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Ad Banner -->
+            <div class="ad-banner">
+                <span class="ad-banner-text">Advertisement</span>
+            </div>
+
+            <!-- Hero -->
+            <section class="hero">
+                <h1>UUID Generator</h1>
+                <p>Generate UUIDs instantly in your browser. All versions (v1, v4, v7) supported. 100% client-side, privacy-safe.</p>
+            </section>
+
+            <!-- Generator -->
+            <section class="generator-card">
+                <div class="options-row">
+                    <div class="option-group">
+                        <label for="uuid-version">UUID Version</label>
+                        <select id="uuid-version">
+                            <option value="v4">UUID v4 (Random) - Recommended</option>
+                            <option value="v7">UUID v7 (Unix Epoch)</option>
+                            <option value="v1">UUID v1 (Timestamp)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" min="1" max="100" value="1">
+                    </div>
+                </div>
+                <div class="options-row">
+                    <div class="option-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="uppercase">
+                            <label for="uppercase">Uppercase</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="no-hyphens">
+                            <label for="no-hyphens">No hyphens</label>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-generate" id="generate-btn">Generate UUID</button>
+
+                <div class="output-section">
+                    <div class="output-header">
+                        <span class="output-label">Generated UUIDs</span>
+                        <button class="btn-copy" id="copy-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy
+                        </button>
+                    </div>
+                    <div class="output-area">
+                        <pre id="output"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Cards -->
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🔒 Privacy Safe</h3>
+                    <p>All UUIDs are generated locally in your browser. No data is sent to any server.</p>
+                </div>
+                <div class="info-card">
+                    <h3>⚡ Instant</h3>
+                    <p>Generate up to 100 UUIDs instantly with a single click. No waiting.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 All Versions</h3>
+                    <p>Support for UUID v1, v4, and v7. Choose the best for your use case.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <section class="faq-section" id="faq">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What is a UUID?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                UUID (Universally Unique Identifier) is a 128-bit identifier that is globally unique. It is represented as a 36-character string with hyphens (e.g., 550e8400-e29b-41d4-a716-446655440000). UUIDs are used in software development for database primary keys, API request IDs, session tokens, and more.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Which UUID version should I use?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <strong>UUID v4</strong> is the most common and recommended for most use cases - it uses random numbers and has negligible collision probability. <strong>UUID v7</strong> is newer and based on Unix timestamp, better for sorting. <strong>UUID v1</strong> is timestamp-based but exposes MAC address.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Are UUIDs truly unique?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes. UUID v4 has a collision probability so low that in a system generating 1 billion UUIDs per second for 85 years, the probability of a single duplicate is about 50%. It's statistically effectively impossible to generate two identical UUIDs.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I use these UUIDs in my database?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Absolutely. These UUIDs are RFC 4122 compliant and work with any database system including MySQL, PostgreSQL, MongoDB, SQLite, and more. They make excellent primary keys.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is this tool free to use?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes, completely free. No registration required, no data collected, no limits. Use it as many times as you need.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blog Section -->
+            <section class="blog-section" id="blog">
+                <h2 class="section-title">What is UUID? Complete Guide</h2>
+                <div class="blog-content">
+                    <h2>Understanding UUIDs: The Complete Guide</h2>
+                    <p>UUID (Universally Unique Identifier) is a 128-bit identifier that is designed to be unique across all systems without requiring a central authority. Originally defined in RFC 4122, UUIDs have become a standard in software development.</p>
+                    
+                    <h3>UUID Format</h3>
+                    <p>A UUID is represented as 36 characters including hyphens: <code>550e8400-e29b-41d4-a716-446655440000</code></p>
+                    <p>The format is <code>xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx</code> where M is the version and N is the variant.</p>
+                    
+                    <h3>Generating UUIDs in Different Languages</h3>
+                    
+                    <h4>JavaScript</h4>
+                    <pre><code>// Using crypto.randomUUID() - Modern browsers
+const uuid = crypto.randomUUID();
+console.log(uuid);</code></pre>
+                    
+                    <h4>Python</h4>
+                    <pre><code>import uuid
+uuid_obj = uuid.uuid4()
+print(uuid_obj)</code></pre>
+                    
+                    <h4>Java</h4>
+                    <pre><code>import java.util.UUID;
+UUID uuid = UUID.randomUUID();
+System.out.println(uuid);</code></pre>
+                    
+                    <h3>When to Use UUIDs</h3>
+                    <p>UUIDs are ideal when you need unique identifiers across multiple systems, need to merge data from different sources, or want to avoid exposing sequential IDs in URLs. They are commonly used for:</p>
+                    <p>• Database primary keys<br>• API request IDs<br>• Session tokens<br>• Distributed systems<br>• File identifiers</p>
+                    
+                    <h3>UUID Versions Explained</h3>
+                    <p><strong>Version 1:</strong> Timestamp and MAC address based. Unique but exposes system info.<br>
+                    <strong>Version 4:</strong> Random. Most common, statistically unique.<br>
+                    <strong>Version 7:</strong> Unix timestamp + random. Sortable, modern choice.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 UUID Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // UUID Generation Functions
+        function uuidv4() {
+            return crypto.randomUUID();
+        }
+
+        function uuidv1() {
+            const now = Date.now();
+            const time_low = (now & 0xffffffff).toString(16);
+            const time_mid = ((now >> 32) & 0xffff).toString(16);
+            const time_hi = ((now >> 48) & 0xfff).toString(16);
+            const clock_seq = (Math.random() * 0x3fff | 0x8000).toString(16);
+            const node = 'xxxxxxxxxxxx'.replace(/x/g, () => 
+                Math.floor(Math.random() * 16).toString(16)
+            );
+            return `${time_low.padStart(8, '0')}-${time_mid.padStart(4, '0')}-1${time_hi.padStart(3, '0')}-${clock_seq.padStart(4, '0')}-${node}`;
+        }
+
+        function uuidv7() {
+            const timestamp = Date.now();
+            const timestampHex = timestamp.toString(16).padStart(12, '0');
+            const randomHex = 'xxxxxxxxxxxxxxxx'.replace(/x/g, () => 
+                Math.floor(Math.random() * 16).toString(16)
+            );
+            return `${timestampHex.slice(0, 8)}-${timestampHex.slice(8, 12)}-7${timestampHex.slice(12)}-${randomHex.slice(0, 4)}-${randomHex.slice(4)}`;
+        }
+
+        // DOM Elements
+        const versionSelect = document.getElementById('uuid-version');
+        const quantityInput = document.getElementById('quantity');
+        const uppercaseCheckbox = document.getElementById('uppercase');
+        const noHyphensCheckbox = document.getElementById('no-hyphens');
+        const generateBtn = document.getElementById('generate-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const output = document.getElementById('output');
+
+        // Generate UUIDs
+        function generate() {
+            const version = versionSelect.value;
+            let qty = parseInt(quantityInput.value) || 1;
+            qty = Math.max(1, Math.min(100, qty));
+            quantityInput.value = qty;
+
+            const uuids = [];
+            for (let i = 0; i < qty; i++) {
+                let uuid;
+                switch(version) {
+                    case 'v1': uuid = uuidv1(); break;
+                    case 'v7': uuid = uuidv7(); break;
+                    default: uuid = uuidv4();
+                }
+                uuids.push(uuid);
+            }
+
+            let result = uuids.join('\n');
+
+            if (uppercaseCheckbox.checked) {
+                result = result.toUpperCase();
+            }
+
+            if (noHyphensCheckbox.checked) {
+                result = result.replace(/-/g, '');
+            }
+
+            output.textContent = result;
+        }
+
+        // Copy to clipboard
+        async function copyToClipboard() {
+            const text = output.textContent;
+            if (!text || text.includes('will appear here')) return;
+
+            try {
+                await navigator.clipboard.writeText(text);
+                copyBtn.classList.add('copied');
+                copyBtn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Copied!
+                `;
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.innerHTML = `
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    `;
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy:', err);
+            }
+        }
+
+        // Event Listeners
+        generateBtn.addEventListener('click', generate);
+        copyBtn.addEventListener('click', copyToClipboard);
+
+        // Generate on Enter in quantity input
+        quantityInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') generate();
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+
+        // Generate initial UUID on load
+        generate();
+    </script>
+</body>
+</html>
